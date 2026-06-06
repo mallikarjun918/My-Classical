@@ -1,0 +1,51 @@
+import { create } from 'zustand';
+import axios from 'axios';
+
+const API_URL = 'http://localhost:5000/api/auth';
+
+export const useAuthStore = create((set) => ({
+  user: JSON.parse(localStorage.getItem('user')) || null,
+  isLoading: false,
+  error: null,
+  
+  login: async (credentials) => {
+    set({ isLoading: true, error: null });
+    try {
+      const response = await axios.post(`${API_URL}/login`, credentials);
+      if (response.data) {
+        localStorage.setItem('user', JSON.stringify(response.data));
+        set({ user: response.data, isLoading: false });
+        return true;
+      }
+    } catch (error) {
+      set({ 
+        error: error.response?.data?.message || 'Login failed', 
+        isLoading: false 
+      });
+      return false;
+    }
+  },
+  
+  register: async (userData) => {
+    set({ isLoading: true, error: null });
+    try {
+      const response = await axios.post(`${API_URL}/register`, userData);
+      if (response.data) {
+        localStorage.setItem('user', JSON.stringify(response.data));
+        set({ user: response.data, isLoading: false });
+        return true;
+      }
+    } catch (error) {
+      set({ 
+        error: error.response?.data?.message || 'Registration failed', 
+        isLoading: false 
+      });
+      return false;
+    }
+  },
+  
+  logout: () => {
+    localStorage.removeItem('user');
+    set({ user: null });
+  },
+}));
