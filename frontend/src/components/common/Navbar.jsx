@@ -34,7 +34,7 @@ const Navbar = () => {
             <Link to="/" className="flex items-center space-x-2">
               <Package className="w-8 h-8 text-primary-600" />
               <span className="font-bold text-2xl tracking-tight text-gray-900">
-                Vintage<span className="text-primary-600">Vault</span>
+                My <span className="text-primary-600">Classic</span>
               </span>
             </Link>
           </div>

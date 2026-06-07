@@ -12,7 +12,7 @@ const Footer = () => {
             <Link to="/" className="flex items-center space-x-2 mb-6">
               <Package className="w-8 h-8 text-primary-600" />
               <span className="font-bold text-2xl tracking-tight text-gray-900">
-                Vintage<span className="text-primary-600">Vault</span>
+                My <span className="text-primary-600">Classic</span>
               </span>
             </Link>
             <p className="text-gray-500 text-sm mb-6 leading-relaxed">
@@ -60,7 +60,7 @@ const Footer = () => {
 
         <div className="border-t border-gray-200 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-gray-500 text-sm mb-4 md:mb-0">
-            &copy; {new Date().getFullYear()} VintageVault Marketplace. All rights reserved.
+            &copy; {new Date().getFullYear()} My Classic Marketplace. All rights reserved.
           </p>
           <div className="flex space-x-6 text-sm text-gray-500">
             <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" alt="Mastercard" className="h-6 grayscale opacity-50" />
